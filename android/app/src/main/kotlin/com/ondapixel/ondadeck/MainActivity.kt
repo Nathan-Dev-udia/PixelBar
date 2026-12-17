@@ -5,10 +5,12 @@ import android.os.Build
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterView
 import io.flutter.embedding.engine.FlutterEngine
 
 class MainActivity : FlutterActivity() {
@@ -34,12 +36,22 @@ class MainActivity : FlutterActivity() {
     private fun requestControllerFocus() {
         val content = findViewById<View>(android.R.id.content) ?: return
         content.post {
-            if (!content.hasFocus()) {
-                content.isFocusable = true
-                content.isFocusableInTouchMode = true
-                content.requestFocus()
+            val flutterView = findFlutterView(content) ?: return@post
+            if (!flutterView.hasFocus()) {
+                flutterView.requestFocus()
             }
         }
+    }
+
+    private fun findFlutterView(view: View): FlutterView? {
+        if (view is FlutterView) return view
+        if (view is ViewGroup) {
+            for (i in 0 until view.childCount) {
+                val found = findFlutterView(view.getChildAt(i))
+                if (found != null) return found
+            }
+        }
+        return null
     }
 
     private fun applyEdgeToEdgeFullscreen() {
