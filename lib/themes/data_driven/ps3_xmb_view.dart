@@ -49,6 +49,7 @@ class Ps3XmbView extends StatefulWidget {
     this.onToggleFavorite,
     this.onRescan,
     this.onOpenThemeManager,
+    this.onOpenAppSettings,
     required this.itemAsset,
     required this.accentColor,
     required this.glowColor,
@@ -77,6 +78,7 @@ class Ps3XmbView extends StatefulWidget {
   final ValueChanged<GameItem>? onToggleFavorite;
   final VoidCallback? onRescan;
   final VoidCallback? onOpenThemeManager;
+  final ValueChanged<GameItem>? onOpenAppSettings;
   final String itemAsset;
   final Color accentColor;
   final Color glowColor;
@@ -326,6 +328,19 @@ class _Ps3XmbViewState extends State<Ps3XmbView> {
           onTrigger: () {
             setState(() => _optionsOpen = false);
             widget.onLaunchGame(game);
+          },
+        ),
+      if (game != null &&
+          widget.onOpenAppSettings != null &&
+          (game.launch.packageName?.isNotEmpty ?? false))
+        _XmbActionOption(
+          id: 'drawer_force_stop',
+          title: 'Fechar Jogo (Info do App)',
+          subtitle: 'Abrir tela do Android para forçar parada',
+          icon: Icons.stop_circle_outlined,
+          onTrigger: () {
+            setState(() => _optionsOpen = false);
+            widget.onOpenAppSettings!(game);
           },
         ),
       _XmbActionOption(

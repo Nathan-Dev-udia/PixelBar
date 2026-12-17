@@ -53,6 +53,7 @@ class _FakeLauncherGateway implements LauncherGateway {
   final List<SafEntry> directoryEntries;
   final List<LaunchConfig> launchedConfigs = [];
   final List<String> installedApkPaths = [];
+  final List<String> openedAppSettingsPackages = [];
   bool installApkReturnValue = true;
 
   @override
@@ -123,6 +124,12 @@ class _FakeLauncherGateway implements LauncherGateway {
   Future<bool> installApk(String filePath) async {
     installedApkPaths.add(filePath);
     return installApkReturnValue;
+  }
+
+  @override
+  Future<bool> openAppSettings(String packageName) async {
+    openedAppSettingsPackages.add(packageName);
+    return true;
   }
 
   @override

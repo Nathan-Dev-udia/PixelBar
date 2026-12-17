@@ -24,6 +24,7 @@ class WireframeDebugTheme extends ConsoleThemeWidget {
     super.onToggleFavorite,
     super.onRescan,
     super.onOpenThemeManager,
+    super.onOpenAppSettings,
   });
 
   @override

@@ -21,6 +21,7 @@ abstract class ConsoleThemeWidget extends StatefulWidget {
     this.onToggleFavorite,
     this.onRescan,
     this.onOpenThemeManager,
+    this.onOpenAppSettings,
   });
 
   final LibraryState state;
@@ -33,6 +34,7 @@ abstract class ConsoleThemeWidget extends StatefulWidget {
   final ValueChanged<GameItem>? onToggleFavorite;
   final VoidCallback? onRescan;
   final VoidCallback? onOpenThemeManager;
+  final ValueChanged<GameItem>? onOpenAppSettings;
 }
 
 typedef ConsoleThemeBuilder =
@@ -48,6 +50,7 @@ typedef ConsoleThemeBuilder =
       ValueChanged<GameItem>? onToggleFavorite,
       VoidCallback? onRescan,
       VoidCallback? onOpenThemeManager,
+      ValueChanged<GameItem>? onOpenAppSettings,
     });
 
 /// Maps `ThemeManifest.engine` identifiers to concrete [ConsoleThemeWidget] builders.
@@ -81,6 +84,7 @@ final class ThemeEngineRegistry {
     ValueChanged<GameItem>? onToggleFavorite,
     VoidCallback? onRescan,
     VoidCallback? onOpenThemeManager,
+    ValueChanged<GameItem>? onOpenAppSettings,
   }) {
     final builder = _engines[engineId] ?? _engines[defaultEngineId];
     if (builder == null) {
@@ -100,6 +104,7 @@ final class ThemeEngineRegistry {
       onToggleFavorite: onToggleFavorite,
       onRescan: onRescan,
       onOpenThemeManager: onOpenThemeManager,
+      onOpenAppSettings: onOpenAppSettings,
     );
   }
 }

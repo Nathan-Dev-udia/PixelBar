@@ -32,6 +32,7 @@ void registerDefaultThemes() {
         onToggleFavorite,
         onRescan,
         onOpenThemeManager,
+        onOpenAppSettings,
       }) => DataDrivenThemeEngine(
         key: key,
         state: state,
@@ -44,6 +45,7 @@ void registerDefaultThemes() {
         onToggleFavorite: onToggleFavorite,
         onRescan: onRescan,
         onOpenThemeManager: onOpenThemeManager,
+        onOpenAppSettings: onOpenAppSettings,
       ),
     );
   }
@@ -62,6 +64,7 @@ void registerDefaultThemes() {
         onToggleFavorite,
         onRescan,
         onOpenThemeManager,
+        onOpenAppSettings,
       }) => WireframeDebugTheme(
         key: key,
         state: state,
@@ -74,6 +77,7 @@ void registerDefaultThemes() {
         onToggleFavorite: onToggleFavorite,
         onRescan: onRescan,
         onOpenThemeManager: onOpenThemeManager,
+        onOpenAppSettings: onOpenAppSettings,
       ),
     );
   }
@@ -190,6 +194,7 @@ class _OndaDeckShellState extends ConsumerState<_OndaDeckShell> {
             onToggleFavorite: controller.toggleFavorite,
             onRescan: controller.refreshInstalledApps,
             onOpenThemeManager: () => _openThemeManager(context),
+            onOpenAppSettings: controller.openGameAppSettings,
           );
         },
       ),

@@ -167,6 +167,14 @@ class LauncherPlugin(
                     installApk(filePath, result)
                 }
             }
+            "openAppSettings" -> {
+                val pkg = call.argument<String>("packageName")
+                if (pkg.isNullOrBlank()) {
+                    result.error("INVALID_ARGS", "packageName is required.", null)
+                } else {
+                    openAppSettings(pkg, result)
+                }
+            }
             else -> result.notImplemented()
         }
     }
@@ -1041,6 +1049,23 @@ class LauncherPlugin(
             activity.startActivity(installIntent)
         }
         return true
+    }
+
+    private fun openAppSettings(packageName: String, result: MethodChannel.Result) {
+        try {
+            val intent = Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.fromParts("package", packageName, null),
+            ).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            activity.startActivity(intent)
+            result.success(true)
+        } catch (e: ActivityNotFoundException) {
+            result.error("ACTIVITY_NOT_FOUND", "Unable to open app settings for $packageName", null)
+        } catch (e: Exception) {
+            result.error("OPEN_APP_SETTINGS_FAILED", e.message ?: "Unable to open app settings", null)
+        }
     }
 
     private fun sha256(input: String): String {

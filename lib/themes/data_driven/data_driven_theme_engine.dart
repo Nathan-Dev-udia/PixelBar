@@ -28,6 +28,7 @@ class DataDrivenThemeEngine extends ConsoleThemeWidget {
     super.onToggleFavorite,
     super.onRescan,
     super.onOpenThemeManager,
+    super.onOpenAppSettings,
   });
 
   @override
@@ -771,6 +772,7 @@ class _DataDrivenThemeEngineState extends State<DataDrivenThemeEngine> {
               onToggleFavorite: widget.onToggleFavorite,
               onRescan: widget.onRescan,
               onOpenThemeManager: widget.onOpenThemeManager,
+              onOpenAppSettings: widget.onOpenAppSettings,
               itemAsset: itemAsset,
               accentColor: brandAccent,
               glowColor: glowColor,

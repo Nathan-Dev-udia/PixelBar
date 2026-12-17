@@ -223,6 +223,18 @@ class NativeLauncherChannel implements LauncherGateway {
   }
 
   @override
+  Future<bool> openAppSettings(String packageName) async {
+    try {
+      return (await _channel.invokeMethod<bool>('openAppSettings', {
+            'packageName': packageName,
+          })) ??
+          false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
+  @override
   Future<DeviceProfile> getDeviceProfile() async {
     try {
       final raw = await _channel.invokeMethod<Map<Object?, Object?>>(

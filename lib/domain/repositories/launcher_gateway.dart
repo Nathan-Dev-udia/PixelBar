@@ -60,5 +60,9 @@ abstract interface class LauncherGateway {
   /// user declined the unknown-app-sources permission prompt.
   Future<bool> installApk(String filePath);
 
+  /// Opens Android's Application Details screen (`ACTION_APPLICATION_DETAILS_SETTINGS`)
+  /// for [packageName], where the user can force-stop or manage the app/game.
+  Future<bool> openAppSettings(String packageName);
+
   Future<DeviceProfile> getDeviceProfile();
 }

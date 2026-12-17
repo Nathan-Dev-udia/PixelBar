@@ -303,6 +303,24 @@ class LibraryController extends Notifier<LibraryState> {
     }
   }
 
+  Future<void> openGameAppSettings(GameItem game) async {
+    final pkg = game.launch.packageName?.trim();
+    if (pkg == null || pkg.isEmpty) {
+      state = state.copyWith(
+        errorMessage: 'Este item não possui um pacote Android associado.',
+      );
+      return;
+    }
+    try {
+      await _gateway.openAppSettings(pkg);
+    } on Object catch (e) {
+      if (!ref.mounted) return;
+      state = state.copyWith(
+        errorMessage: 'Não foi possível abrir as informações do app: $e',
+      );
+    }
+  }
+
   Future<void> addManualApp(
     InstalledApp app, {
     GameKind kind = GameKind.androidNative,
